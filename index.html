@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>drowned | Discord & Web Development</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #1f2833;
+            --accent-discord: #5865F2;
+            --accent-success: #43b581;
+            --accent-web: #66fcf1;
+            --text-main: #ffffff;
+            --text-muted: #c5c6c7;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Typography */
+        h1, h2, h3 { font-weight: 700; }
+        .gradient-text {
+            background: linear-gradient(45deg, var(--accent-discord), var(--accent-web));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(11, 12, 16, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+        .nav-links a {
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-web); }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at center, #1f2833 0%, #0b0c10 70%);
+        }
+        .hero-title { font-size: 4rem; margin-bottom: 1rem; }
+        .hero-subtitle { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin-bottom: 2rem; }
+        .btn-container { display: flex; gap: 1rem; }
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-primary { background: var(--accent-discord); color: white; }
+        .btn-primary:hover { background: #4752c4; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(88, 101, 242, 0.3); }
+        .btn-secondary { background: transparent; border: 2px solid var(--accent-web); color: var(--accent-web); }
+        .btn-secondary:hover { background: rgba(102, 252, 241, 0.1); transform: translateY(-3px); }
+
+        /* Sections */
+        section { padding: 5rem 5%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-color: var(--accent-discord);
+        }
+        .card i { font-size: 2.5rem; margin-bottom: 1rem; }
+        .discord-icon { color: var(--accent-discord); }
+        .web-icon { color: var(--accent-web); }
+        .card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .card p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem; }
+        
+        /* Stats Badges */
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .badge {
+            background: rgba(255,255,255,0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-web);
+        }
+
+        /* Contact Section */
+        #contact { background: var(--card-bg); text-align: center; }
+        .discord-copy-container {
+            background: var(--bg-color);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 1.5rem 2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 0 auto;
+            max-width: 500px;
+            width: 100%;
+        }
+        .discord-username {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #000;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .discord-copy-container { flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">drowned</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#discord">Discord Dev</a>
+            <a href="#web">Web Dev</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header id="about">
+        <h1 class="hero-title">Discord & Web <span class="gradient-text">Developer</span></h1>
+        <p class="hero-subtitle">Specializing in crafting custom Discord bots in Python & JS, designing scalable server architectures from scratch, and building modern web applications.</p>
+        <div class="btn-container">
+            <a href="#discord" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+    </header>
+
+    <section id="discord">
+        <h2 class="section-title">Discord Creation & Bot Dev</h2>
+        <div class="grid">
+            <div class="card">
+                <i class="fab fa-python discord-icon"></i>
+                <h3>Custom SMP Bot Network</h3>
+                <p><strong>Tech Stack:</strong> Python, discord.py, MongoDB</p>
+                <p>Developed a comprehensive, from-scratch Discord bot linking in-game Minecraft server stats with Discord roles, featuring economy syncing and a dynamic slash command system.</p>
+                <div class="badges">
+                    <span class="badge">Python</span>
+                    <span class="badge">API Integration</span>
+                    <span class="badge">Slash Commands</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <i class="fab fa-discord discord-icon"></i>
+                <h3>Fox Network Infrastructure</h3>
+                <p><strong>Project Type:</strong> Server Setup & Architecture</p>
+                <p>Designed the complete Discord architecture for a multi-node network. Configured advanced permission hierarchies, staff roles, robust security protocols, and automated support ticketing.</p>
+                <div class="badges">
+                    <span class="badge">Server Creation</span>
+                    <span class="badge">Role Hierarchies</span>
+                    <span class="badge">Security Setup</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <i class="fab fa-node-js discord-icon"></i>
+                <h3>Arcane PvP Hub Automation</h3>
+                <p><strong>Tech Stack:</strong> JavaScript, Node.js, Discord API</p>
+                <p>Built a secure custom verification bot and designed the community layout for a competitive PvP team, implementing automated announcements and LFG (Looking For Group) systems.</p>
+                <div class="badges">
+                    <span class="badge">JavaScript</span>
+                    <span class="badge">Community Layout</span>
+                    <span class="badge">Automation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="web">
+        <h2 class="section-title">Web Development</h2>
+        <div class="grid">
+            <div class="card">
+                <i class="fas fa-chart-line web-icon"></i>
+                <h3>Server Analytics Dashboard</h3>
+                <p><strong>Tech Stack:</strong> React, Node.js, Express</p>
+                <p>Created a responsive web dashboard that interacts directly with the Discord API to display real-time server statistics, active voice channels, and user growth charts on a sleek front-end.</p>
+                <div class="badges">
+                    <span class="badge">React</span>
+                    <span class="badge">API Routing</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-shopping-cart web-icon"></i>
+                <h3>Webstore & Webhook Sync</h3>
+                <p><strong>Tech Stack:</strong> JS, REST API, Webhooks</p>
+                <p>Integrated a custom web-based checkout system for digital packages that automatically triggers Discord webhooks to assign roles and post stylized embed receipts in an announcements channel.</p>
+                <div class="badges">
+                    <span class="badge">Webhooks</span>
+                    <span class="badge">E-commerce API</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-video web-icon"></i>
+                <h3>Gaming Clip Showcase</h3>
+                <p><strong>Tech Stack:</strong> HTML5, Tailwind CSS, JavaScript</p>
+                <p>Developed a high-performance, dark-themed portfolio website for organizing and embedding edited gaming clips, featuring custom scroll animations and a sleek video gallery grid.</p>
+                <div class="badges">
+                    <span class="badge">Front-End UI</span>
+                    <span class="badge">Tailwind CSS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Let's Build Something</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">The best way to reach me is on Discord. Add me below to discuss your project.</p>
+        
+        <div class="discord-copy-container">
+            <div class="discord-username">
+                <i class="fab fa-discord" style="color: var(--accent-discord);"></i>
+                <span id="discord-tag">dxwned.</span>
+            </div>
+            <button onclick="copyDiscordTag()" class="btn btn-primary" id="copy-btn">
+                <i class="fas fa-copy"></i> Copy
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 drowned. All rights reserved.</p>
+        <p style="margin-top: 10px;">
+            <i class="fab fa-discord" style="margin: 0 10px; cursor: pointer; color: var(--text-muted);" title="dxwned."></i>
+            <i class="fab fa-github" style="margin: 0 10px; cursor: pointer; color: var(--text-muted);"></i>
+        </p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling JS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Copy to Clipboard JS
+        function copyDiscordTag() {
+            const discordTag = document.getElementById("discord-tag").innerText;
+            const copyBtn = document.getElementById("copy-btn");
+
+            navigator.clipboard.writeText(discordTag).then(() => {
+                // Success state
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                copyBtn.style.background = 'var(--accent-success)';
+                copyBtn.style.boxShadow = '0 10px 20px rgba(67, 181, 129, 0.3)';
+
+                // Reset back to normal after 2.5 seconds
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    copyBtn.style.background = 'var(--accent-discord)';
+                    copyBtn.style.boxShadow = 'none';
+                }, 2500);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                alert("Failed to copy. Your browser might not support this feature.");
+            });
+        }
+    </script>
+</body>
+</html>
